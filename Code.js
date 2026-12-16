@@ -629,17 +629,13 @@ function testGetWeatherStartStop(startTime,stopTime,sheet){
   }
   let outVals = [];
   const outValsH = [["Consumption","IntervalStart","IntervalEnd","Rate","Cost","Rate Type"]]
-  let prevTotRain = 0;
-  let dailyRain = 0;
   for (const val of accum) {
-    const [theDate,,,,,,,,,,,,,aveTemp,hiTemp,loTemp,totRain] = val.match(/\S+/g) || [];
-	dailyRain = totRain - prevTotRain;
-	if ( dailyRain < 0 ) dailyRain = totRain; // to cater for year end to year start transition
-	prevTotRain = totRain;
+    const [theDate,,,,,,,,,,,,,aveTemp,hiTemp,loTemp,,hiRain,loRain] = val.match(/\S+/g) || [];
+	const dailyRain = hiRain - loRain;
     outVals.push([aveTemp,parseDMY(theDate),0,0,0,"Average Temp"]);
     outVals.push([hiTemp,parseDMY(theDate),0,0,0,"Hi Temp"]);
     outVals.push([loTemp,parseDMY(theDate),0,0,0,"Lo Temp"]);
-    outVals.push([totRain,parseDMY(theDate),0,0,0,"Ttl Rain"]);
+    outVals.push([hiRain,parseDMY(theDate),0,0,0,"Ttl Rain"]);
     outVals.push([dailyRain,parseDMY(theDate),0,0,0,"Dly Rain"]);
   }
   const outVals2 = outVals.filter(arg => (arg[1]>=startTime) && (arg[1]<=stopTime)).map(row1=>
@@ -734,7 +730,7 @@ function tryMakeBill() {
 //	const my1stBill = makeBill("H Mar Bill","12/2/2026","12/3/2026");
 //	const my1stBill = makeBill("H Dec Bill","12/11/2025","12/12/2025");
 //	const my1stBill = makeBill("H Nov Bill","12/10/2025","12/11/2025");
-	const my1stBill = makeBill("H Feb Bill","01/09/2025","1/10/2025");
+	const my1stBill = makeBill("H Dec Bill","12/12/2025","12/01/2026");
 
 	console.log(`name = ${my1stBill.billName},start = ${my1stBill.billStart},stop = ${my1stBill.billStop}`);
 	const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
