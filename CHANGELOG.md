@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/rodkwithnasa/OctopusAccess/compare/v1.0.0...v1.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* correct daily rainfall calculation ([336bda0](https://github.com/rodkwithnasa/OctopusAccess/commit/336bda0cd72f155865ee1f3e6741972b37e9943b))
+* correct daily rainfall calculation ([3354871](https://github.com/rodkwithnasa/OctopusAccess/commit/33548719a5982226d2c3783e8d78f0f3c85e1c1f))
+
 ## 1.0.0 (2026-10-19)
 
 
