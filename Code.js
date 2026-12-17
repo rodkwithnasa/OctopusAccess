@@ -695,7 +695,8 @@ function makeBill(billName,billStart,billStop) {
 	let myBillStart = parseDMY(billStart);
 	let myBillStop = parseDMY(billStop);
 	myBillStop = new Date(myBillStop.getFullYear(),myBillStop.getMonth(),myBillStop.getDate(),0,-15);
-	
+	const {validStartDateInT,validStartDateExT,validStartDateGasT} = myLookups;
+		
 	return {
 		get billName() {
 			return myBillName;
@@ -705,6 +706,12 @@ function makeBill(billName,billStart,billStop) {
 		},
 		get billStop () {
 			return myBillStop;
+		},
+		get billValid() {
+			return (myBillStop.getTime() >= myBillStart.getTime()) &&
+			(myBillStart.getTime() >= validStartDateInT.getTime()) &&
+			(myBillStart.getTime() >= validStartDateExT.getTime()) &&
+			(myBillStart.getTime() >= validStartDateGasT.getTime());
 		},
 		set billName(updatedBillName){
 			myBillName = updatedBillName;
@@ -730,17 +737,21 @@ function tryMakeBill() {
 //	const my1stBill = makeBill("H Mar Bill","12/2/2026","12/3/2026");
 //	const my1stBill = makeBill("H Dec Bill","12/11/2025","12/12/2025");
 //	const my1stBill = makeBill("H Nov Bill","12/10/2025","12/11/2025");
-	const my1stBill = makeBill("H Dec Bill","12/12/2025","12/01/2026");
+	const my1stBill = makeBill("H Dec Bill","14/11/2025","15/12/2025");
 
-	console.log(`name = ${my1stBill.billName},start = ${my1stBill.billStart},stop = ${my1stBill.billStop}`);
-	const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-	fetchAccountDataFromApi();
-	const tsheet = spreadsheet.getSheetByName('tariffs');
-	fetchTariffDataFromApiStartStop(my1stBill.billStart,my1stBill.billStop,tsheet);
-	const csheet = spreadsheet.getSheetByName('CF');
-	fetchPostDataFromApiStartStop(my1stBill.billStart,my1stBill.billStop,csheet);
-	const wsheet = spreadsheet.getSheetByName('Weather');
-	testGetWeatherStartStop(my1stBill.billStart,my1stBill.billStop,wsheet);
-	const sheet = spreadsheet.getSheetByName('consumption');
-	fetchDataFromApiStartStop(my1stBill.billStart,my1stBill.billStop,sheet);
+	if (!my1stBill.billValid){
+		console.log("Invalid Bill");
+	} else {
+		console.log(`name = ${my1stBill.billName},start = ${my1stBill.billStart},stop = ${my1stBill.billStop}`);
+		const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+		fetchAccountDataFromApi();
+		const tsheet = spreadsheet.getSheetByName('tariffs');
+		fetchTariffDataFromApiStartStop(my1stBill.billStart,my1stBill.billStop,tsheet);
+		const csheet = spreadsheet.getSheetByName('CF');
+		fetchPostDataFromApiStartStop(my1stBill.billStart,my1stBill.billStop,csheet);
+		const wsheet = spreadsheet.getSheetByName('Weather');
+		testGetWeatherStartStop(my1stBill.billStart,my1stBill.billStop,wsheet);
+		const sheet = spreadsheet.getSheetByName('consumption');
+		fetchDataFromApiStartStop(my1stBill.billStart,my1stBill.billStop,sheet);
+	}
 }
