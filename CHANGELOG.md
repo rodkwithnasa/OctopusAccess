@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2](https://github.com/rodkwithnasa/OctopusAccess/compare/v1.0.1...v1.0.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* checks bill start against current tariffs start ([2ab6dc9](https://github.com/rodkwithnasa/OctopusAccess/commit/2ab6dc9d3547c1cc2228493025c6747d0b0cb673))
+* checks bill start against current tariffs start ([16474e4](https://github.com/rodkwithnasa/OctopusAccess/commit/16474e40a17c7c5bcc5fff193f8ad613b7b433cc)), closes [#2](https://github.com/rodkwithnasa/OctopusAccess/issues/2)
+
 ## [1.0.1](https://github.com/rodkwithnasa/OctopusAccess/compare/v1.0.0...v1.0.1) (2026-12-16)
 
 
